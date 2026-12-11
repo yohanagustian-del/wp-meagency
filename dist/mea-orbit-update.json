@@ -1,7 +1,7 @@
 {
-  "version": "0.10.1",
-  "package": "https://raw.githubusercontent.com/yohanagustian-del/wp-meagency/145e5fbcd90c55dda803c7ad2727f749772ef04a/dist/mea-orbit-0.10.1.zip",
-  "sha256": "55ed22fe50903263381134e690c2bf5fd0b37cf5b220001b45fb209614c0dbfd",
+  "version": "0.11.0",
+  "package": "https://raw.githubusercontent.com/yohanagustian-del/wp-meagency/e84f6288261929f5233ad5eedd77e05c99a44824/dist/mea-orbit-0.11.0.zip",
+  "sha256": "c499fa48caf30319bb3799e83c73055e1dc8ffd1a6dbf1a5fa70310780db9608",
   "requires": "6.4",
   "requires_php": "8.0"
 }
