@@ -2,6 +2,13 @@
 
 Keputusan di balik setiap perubahan: `docs/DECISIONS.md`.
 
+## mea-orbit 0.11.0 · 11 Des 2026
+- **Foto "Cara kami bekerja" per halaman layanan.** Repeater `langkah` punya dua sub-field baru: `foto_id` (Media Library, tombol "Pilih gambar" di tiap baris) dan `foto_alt` (kosong = alt Media Library). Label repeater: "Cara kerja: 5 langkah (versi ringkas, foto per langkah opsional)". Skema REST `mea_langkah` menerima `foto_id` (integer) dan `foto_alt` (string); baris lama tanpa kedua kunci tetap terbaca (0 / kosong).
+- `template-parts/layanan/cara-kerja.php` mengirim argumen `foto` (`id`, `alt`) per langkah ke `template-parts/global/proses.php`. Langkah dengan gambar Media Library yang ada tampil dalam `<picture>` (wrapper tetap, untuk crossfade `motion.js` dan CSS) berisi `<img>` ukuran `large` + srcset WordPress, `sizes="(max-width: 767px) 100vw, 50vw"`, lazy/async. Langkah tanpa foto, atau dengan lampiran yang bukan gambar/terhapus, memakai foto bawaan tema seperti sebelumnya (alt kosong).
+- Tanpa `foto_id` di semua langkah, HTML `#cara-kerja` identik dengan 0.10.1 kecuali `?v=` URL foto. Homepage dan studi kasus tidak berubah. Tanpa CSS baru: kotak foto sudah 1:1 dan `object-fit: cover` memotong foto landscape tanpa mengubah tinggi.
+- Pengisian `foto_id` per halaman dilakukan terpisah lewat konektor setelah tema terpasang.
+- Test: `php tests/proses-foto.php` (32).
+
 ## mea-orbit 0.10.1 · 9 Nov 2026
 - **Galeri bulanan: ketuk/klik gambar = buka ukuran penuh** di tab baru, supaya angka tangkapan layar Seller Center bisa di-zoom di HP. Petunjuk "Ketuk atau klik gambar untuk melihat ukuran penuh." di bawah galeri (hanya bila ada gambar). Link punya teks pembaca layar; fokus keyboard pindah ke link panel aktif (roving tabindex), panel video tetap bisa difokus sendiri.
 - **Tinggi galeri mengikuti bulan aktif** (sebelumnya mengikuti gambar paling tinggi, jadi bulan dengan gambar pendek menyisakan ruang kosong hingga ±420 px di desktop). Animasi tinggi mati saat reduced motion.
