@@ -101,7 +101,7 @@ function mea_orbit_field_defs() {
 		),
 		'langkah'          => array(
 			'type'   => 'repeater',
-			'label'  => __( 'Cara kerja: 5 langkah (versi ringkas)', 'mea-orbit' ),
+			'label'  => __( 'Cara kerja: 5 langkah (versi ringkas, foto per langkah opsional)', 'mea-orbit' ),
 			'fields' => array(
 				'judul'     => array(
 					'type'  => 'text',
@@ -110,6 +110,14 @@ function mea_orbit_field_defs() {
 				'deskripsi' => array(
 					'type'  => 'textarea',
 					'label' => __( 'Deskripsi', 'mea-orbit' ),
+				),
+				'foto_id'   => array(
+					'type'  => 'media',
+					'label' => __( 'Foto langkah (kosong = foto bawaan tema)', 'mea-orbit' ),
+				),
+				'foto_alt'  => array(
+					'type'  => 'text',
+					'label' => __( 'Alt foto langkah (kosong = alt di Media Library)', 'mea-orbit' ),
 				),
 			),
 		),
